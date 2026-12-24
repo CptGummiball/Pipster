@@ -33,13 +33,180 @@
   <a href="#license">License</a>
 </p>
 
-> ## ⚠️ Updating is strongly recommended for everyone using 1.5.0, especially on servers.
->
-> Pipster 1.5.0 can freeze a server after a few hours when a machine or chest that takes items from a pipe is full again right away, for example a furnace fed by several pipes, which is a very common setup. The server slows down hour by hour until its watchdog stops it. **Update to 1.5.1:** it fixes the cause. No items were lost or created by this fault, and worlds load unchanged.
-
 This repository holds the documentation, the [wiki](../../wiki), the [issue tracker](../../issues) and the
 [API for mod developers](api/README.md). The mod itself is downloaded from Modrinth or CurseForge. Pipster is not
 open source; see [License](#license).
+
+## ⚠️ Development Status & Roadmap
+
+> [!IMPORTANT]
+> Development is currently paused until the end of January 2027.
+
+<details>
+<summary><strong>Click to expand the development roadmap</strong></summary>
+
+Future development will focus on two major updates, followed by additional long-term features. The following roadmap represents the current plans and concepts. Features may change during development.
+
+## 1.6.0 – Redstone & Quality of Life
+
+This update focuses on redstone signal transmission, improved card management, quality-of-life improvements and additional control over pipe networks.
+
+- **Redstone Cable**
+  - Transmit redstone signals over long distances without signal strength loss.
+  - Support both horizontal and vertical signal transmission.
+  - Preserve the original signal strength, ensuring that the output matches the input.
+  - Enable compact redstone connections for complex automation systems.
+
+- **Persistent Card Settings**
+  - All cards retain their settings when removed from a pipe or dropped when a pipe is broken, regardless of their type.
+  - Card settings can be reset by right-clicking in the air while holding the card.
+
+- **Filter Card Duplication**
+  - Copy the configuration of an existing filter card to an empty card.
+
+- **Portable Card Configuration**
+  - Configure cards directly from your inventory without inserting them into a pipe.
+
+- **Pipe Valve**
+  - Enable or disable connections between pipe sections using redstone signals.
+
+- **Analog Redstone Control**
+  - Dynamically adjust transfer rates based on redstone signal strength.
+  - Enable more precise control over resource transportation.
+
+---
+
+## 1.7.0 – Advanced Automation & Networking
+
+This update expands Pipster with advanced filtering, additional pipe components, intelligent resource distribution and comprehensive network management tools.
+
+### Advanced Filtering
+
+- **Filter Rule Priorities**
+  - Assign individual priorities to resources within a filter, allowing preferred resources to be transferred first.
+
+- **Conditional Rule Card**
+  - Define conditions that must be met before resources are transferred.
+  - Possible conditions include inventory levels, energy reserves and external machine states.
+
+- **Linked Filter Cards**
+  - Link multiple filter cards to a shared configuration.
+  - Changes to the shared configuration are automatically applied to all linked cards.
+
+### Pipe Components & Resource Distribution
+
+- **Multi-Pipe Bundles**
+  - Combine multiple pipe types within a single block.
+  - Allow item, fluid, gas and energy transport through compact and independent connections.
+
+- **Buffer Block**
+  - Provide temporary resource storage between production and consumption systems.
+  - Compensate for differences in production, consumption and transfer rates.
+  - Temporarily store excess resources when connected destinations cannot accept them.
+  - Continue supplying connected machines using stored resources when production is interrupted.
+  - Configure supported resource types, storage limits and input and output behaviour.
+  - Define minimum resource reserves that should remain stored before resources are released.
+  - Provide comparator outputs based on the current buffer fill level.
+
+- **Advanced Distribution Modes**
+  - **Balanced:** Distribute resources based on the relative fill levels of destination inventories.
+  - **Weighted:** Distribute resources according to configurable ratios or weights.
+  - **Fastest Route:** Select destinations based on available route capacity and potential bottlenecks.
+
+- **Stockkeeping Controller**
+  - Maintain configurable resource quantities across connected inventories.
+  - Automatically supply inventories according to their defined requirements.
+
+### Automation Devices
+
+- **Item Collector**
+  - Collect dropped items within a configurable area and insert them into a connected pipe network.
+
+- **Item Dropper**
+  - Extract items from a connected pipe network and release them into the world.
+
+- **Player Supply Terminal**
+  - Connect player inventories to pipe networks using a system similar to the Cargo Loader.
+  - Support automatic loading and unloading of player inventories.
+  - Automatically replenish configured consumables, tools or building materials.
+  - Allow resource transfers according to configurable filters and quantity limits.
+
+- **Resource Detector**
+  - Detect specific resources being transferred through a pipe network.
+  - Generate redstone signals based on configurable detection conditions.
+
+- **Cargo Station Controller**
+  - Automate cargo stations using configurable loading and unloading conditions.
+  - Control the departure of cargo vehicles once the specified conditions are met.
+
+### Network Management & Monitoring
+
+- **Network Naming**
+  - Assign custom names to pipe networks for easier identification and management.
+
+- **Network Overview GUI**
+  - Display connected ports, their configurations and operational states in a central interface.
+
+- **Resource Statistics**
+  - Track the types and quantities of resources transferred through a network.
+  - Provide detailed resource-specific transport statistics.
+
+- **Route Visualization**
+  - Visualize transport routes between selected sources and destinations directly in the world.
+
+- **Port Locator**
+  - Highlight selected ports through walls to simplify navigation within complex networks.
+
+- **Upgrade Recommendations**
+  - Analyse network bottlenecks and identify pipe sections that would benefit from upgrades.
+  - Display the recommended upgrades and required materials.
+
+- **Network Monitor Block**
+  - A stationary monitoring block displaying network activity, throughput, resource statistics and warning messages.
+
+- **Advanced Comparator Modes**
+  - Provide configurable comparator outputs based on network activity, utilization, resource levels or error conditions.
+
+---
+
+## Long-Term Development – Automated Construction
+
+The following features are planned for a later stage of development. Their implementation depends on the completion of previously introduced pipe components, routing systems and network management features.
+
+- **Pipe Bag**
+  - A dedicated portable storage bag for pipes and cables.
+  - Open a radial selection menu using a configurable keybind while holding the bag.
+  - Select the desired pipe or cable type directly from the radial menu.
+  - Place the selected pipe or cable by right-clicking a block while holding the bag.
+  - Automatically consume the required materials from the bag when placing pipes or cables.
+  - Display available quantities for each pipe and cable type within the radial menu.
+  - Integrate with the Pipe Route Builder, allowing construction materials to be taken directly from the bag while it is in the player's inventory.
+
+- **Pipe Route Builder**
+  - Select two points using a dedicated construction tool.
+  - Automatically calculate a suitable route between the selected points.
+  - Automatically place pipes or display the planned route as a hologram for manual construction.
+  - Define additional waypoints.
+  - Choose between different routing strategies, such as shortest path, fewer turns, underground routing or block avoidance.
+  - Preview required, available and missing construction materials.
+  - Automatically retrieve required pipes and cables from Pipe Bags in the player's inventory.
+  - Automatically configure extraction and insertion ports.
+  - Undo recently constructed routes.
+  - Avoid unwanted connections to existing networks.
+  - Select pipe colours during route planning.
+  - Connect multiple destinations to a common starting point.
+  - Build multiple pipe types along parallel routes or using Multi-Pipe Bundles.
+  - Save construction plans for later completion.
+
+---
+
+## Please Note
+
+This roadmap is subject to change. All listed features are currently planned or conceptual and are not guaranteed to be included in their respective versions.
+
+Development priorities, technical limitations, compatibility requirements and community feedback may influence the final implementation.
+
+</details>
 
 ![Item, fluid and gas pipes and energy cables running between furnaces, cauldrons, a tesseract and the Energy Pulse Amplifier](images/showcase/overview.jpg)
 
