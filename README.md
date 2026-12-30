@@ -39,9 +39,6 @@ open source; see [License](#license).
 
 ## ⚠️ Development Status & Roadmap
 
-> [!IMPORTANT]
-> Development is currently paused until the end of January 2027.
-
 <details>
 <summary><strong>Click to expand the development roadmap</strong></summary>
 
