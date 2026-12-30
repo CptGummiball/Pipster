@@ -45,127 +45,94 @@ open source; see [License](#license).
 <details>
 <summary><strong>Click to expand the development roadmap</strong></summary>
 
-Future development will focus on two major updates, followed by additional long-term features. The following roadmap represents the current plans and concepts. Features may change during development.
+Future development is planned in the updates below, in this order. Each update builds on the previous one. The roadmap shows the current plans; details may change during development.
 
-## 1.6.0 – Redstone & Quality of Life
+## 1.6.0 – Redstone & Cards
 
-This update focuses on redstone signal transmission, improved card management, quality-of-life improvements and additional control over pipe networks.
+This update makes filter cards portable and brings redstone control into pipe networks.
 
-- **Redstone Cable**
-  - Transmit redstone signals over long distances without signal strength loss.
-  - Support both horizontal and vertical signal transmission.
-  - Preserve the original signal strength, ensuring that the output matches the input.
-  - Enable compact redstone connections for complex automation systems.
-
-- **Persistent Card Settings**
-  - All cards retain their settings when removed from a pipe or dropped when a pipe is broken, regardless of their type.
-  - Card settings can be reset by right-clicking in the air while holding the card.
-
-- **Filter Card Duplication**
-  - Copy the configuration of an existing filter card to an empty card.
-
-- **Portable Card Configuration**
-  - Configure cards directly from your inventory without inserting them into a pipe.
-
-- **Pipe Valve**
-  - Enable or disable connections between pipe sections using redstone signals.
+- **Cards Keep Their Settings**
+  - Filter and rule cards store their rules on the card itself: take a card out, put it into another pipe, and its rules come along.
+  - Configure a card straight from your inventory, without placing it in a pipe.
+  - Copy a card's configuration onto an empty card of the same type in the crafting grid.
+  - Reset a card with sneak + right-click (with a confirmation, so nothing is lost by accident).
 
 - **Analog Redstone Control**
-  - Dynamically adjust transfer rates based on redstone signal strength.
-  - Enable more precise control over resource transportation.
+  - A new redstone mode scales a port's transfer rate with the signal strength.
 
----
+- **Pipe Valve**
+  - Open, close or throttle a pipe section with redstone.
+  - A closed valve blocks the section without splitting the network, so switching it stays cheap even with fast redstone clocks.
 
-## 1.7.0 – Advanced Automation & Networking
+- **Redstone Cable**
+  - Carry redstone signals over long distances without losing strength: the output equals the strongest input.
+  - Dyed cables carry separate channels, so parallel signals never mix.
+  - Works in loaded chunks, like every Pipster network.
 
-This update expands Pipster with advanced filtering, additional pipe components, intelligent resource distribution and comprehensive network management tools.
+## 1.7.0 – Network Insight
 
-### Advanced Filtering
-
-- **Filter Rule Priorities**
-  - Assign individual priorities to resources within a filter, allowing preferred resources to be transferred first.
-
-- **Conditional Rule Card**
-  - Define conditions that must be met before resources are transferred.
-  - Possible conditions include inventory levels, energy reserves and external machine states.
-
-- **Linked Filter Cards**
-  - Link multiple filter cards to a shared configuration.
-  - Changes to the shared configuration are automatically applied to all linked cards.
-
-### Pipe Components & Resource Distribution
-
-- **Multi-Pipe Bundles**
-  - Combine multiple pipe types within a single block.
-  - Allow item, fluid, gas and energy transport through compact and independent connections.
-
-- **Buffer Block**
-  - Provide temporary resource storage between production and consumption systems.
-  - Compensate for differences in production, consumption and transfer rates.
-  - Temporarily store excess resources when connected destinations cannot accept them.
-  - Continue supplying connected machines using stored resources when production is interrupted.
-  - Configure supported resource types, storage limits and input and output behaviour.
-  - Define minimum resource reserves that should remain stored before resources are released.
-  - Provide comparator outputs based on the current buffer fill level.
-
-- **Advanced Distribution Modes**
-  - **Balanced:** Distribute resources based on the relative fill levels of destination inventories.
-  - **Weighted:** Distribute resources according to configurable ratios or weights.
-  - **Fastest Route:** Select destinations based on available route capacity and potential bottlenecks.
-
-- **Stockkeeping Controller**
-  - Maintain configurable resource quantities across connected inventories.
-  - Automatically supply inventories according to their defined requirements.
-
-### Automation Devices
-
-- **Item Collector**
-  - Collect dropped items within a configurable area and insert them into a connected pipe network.
-
-- **Item Dropper**
-  - Extract items from a connected pipe network and release them into the world.
-
-- **Player Supply Terminal**
-  - Connect player inventories to pipe networks using a system similar to the Cargo Loader.
-  - Support automatic loading and unloading of player inventories.
-  - Automatically replenish configured consumables, tools or building materials.
-  - Allow resource transfers according to configurable filters and quantity limits.
-
-- **Resource Detector**
-  - Detect specific resources being transferred through a pipe network.
-  - Generate redstone signals based on configurable detection conditions.
-
-- **Cargo Station Controller**
-  - Automate cargo stations using configurable loading and unloading conditions.
-  - Control the departure of cargo vehicles once the specified conditions are met.
-
-### Network Management & Monitoring
+The Network Analyzer becomes the control centre of your network.
 
 - **Network Naming**
-  - Assign custom names to pipe networks for easier identification and management.
+  - Give networks names that show up in the analyzer, in warnings and on computers.
 
-- **Network Overview GUI**
-  - Display connected ports, their configurations and operational states in a central interface.
+- **Extended Analyzer Report**
+  - Throughput per resource.
+  - Upgrade recommendations: which segments limit the network and which upgrade bolts you need.
 
-- **Resource Statistics**
-  - Track the types and quantities of resources transferred through a network.
-  - Provide detailed resource-specific transport statistics.
+- **Test Run with Route Display**
+  - The test run draws the route to each target directly in the world.
 
-- **Route Visualization**
-  - Visualize transport routes between selected sources and destinations directly in the world.
+- **Network Overview**
+  - A new "Ports" tab lists every port of a network with its mode, status and filters.
+  - Click a port to highlight it through walls, and edit its settings, including quantity rules, from one place.
 
-- **Port Locator**
-  - Highlight selected ports through walls to simplify navigation within complex networks.
+- **Network Sensor**
+  - A block that gives a redstone signal when a chosen condition is met: a resource passes, a pipe is busier than a set load, a port is blocked or a stock level is reached.
 
-- **Upgrade Recommendations**
-  - Analyse network bottlenecks and identify pipe sections that would benefit from upgrades.
-  - Display the recommended upgrades and required materials.
+## 1.8.0 – Distribution & Logistics
 
-- **Network Monitor Block**
-  - A stationary monitoring block displaying network activity, throughput, resource statistics and warning messages.
+- **Filter Rule Priorities**
+  - Preferred resources move first; the others only when the preferred ones are not available.
 
-- **Advanced Comparator Modes**
-  - Provide configurable comparator outputs based on network activity, utilization, resource levels or error conditions.
+- **New Distribution Modes**
+  - Balanced: keep targets at similar fill levels.
+  - Weighted: split by a ratio, for example 2:1.
+
+- **Pipster Tank**
+  - Store fluids and gases without other mods, in tiers like the pipes, with a comparator output.
+
+- **Cargo Loader Modes**
+  - Hold a vehicle until it is full, empty or a set time has passed, then send it off with redstone.
+
+- **Player Supply Terminal**
+  - Stand on it and your inventory is topped up (torches, food, building materials) or emptied, by filters and quantity rules.
+  - Only your own inventory, and only while you stand on it.
+
+- **Linked Filter Cards**
+  - Link several cards to one shared filter; change it once and every linked card follows.
+
+## 1.9.0 – Compact Building
+
+- **Multi-Pipe Bundles**
+  - Item, fluid, gas and energy pipes in one block, each with its own connections, tier and colour.
+
+- **Pipe Bag**
+  - Carry all your pipes and cables in one bag, choose the type from a radial menu and place it directly from the bag.
+
+## 2.0.0 – Automated Construction
+
+- **Pipe Route Builder**
+  - First stage: mark two points, preview the route as a hologram, see the required and missing materials, place it from your inventory or Pipe Bag, and undo it.
+  - Second stage: waypoints, routing strategies, several destinations, Multi-Pipe Bundles, saved plans and automatic port setup.
+  - Respects claims and build permissions for every block and works in loaded chunks only.
+
+## Changes to the Previous Roadmap
+
+- **Item Collector** and **Item Dropper** are no longer planned: a hopper with an Extract port or the supported Item Collectors mod collects items, and pipes already fill vanilla droppers.
+- The **Conditional Rule Card** is replaced by the Network Sensor together with the Redstone Cable.
+- Merged into other features: Resource Detector and Advanced Comparator Modes into the **Network Sensor**, the Cargo Station Controller into the **Cargo Loader Modes**, resource statistics, port locator and upgrade recommendations into the **Network Analyzer**, the Stockkeeping Controller into the **Network Overview**, and the Buffer Block into the **Pipster Tank**.
+- The **Network Monitor Block** may come later if players ask for it.
 
 ---
 
