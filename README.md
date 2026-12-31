@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.5.1-6EC4A0?style=flat-square" alt="Version 1.5.1">
+  <img src="https://img.shields.io/badge/version-1.6.0-6EC4A0?style=flat-square" alt="Version 1.6.0">
   <img src="https://img.shields.io/badge/Fabric-DBD0B4?style=flat-square" alt="Fabric">
   <img src="https://img.shields.io/badge/NeoForge-F16436?style=flat-square" alt="NeoForge">
   <a href="https://modrinth.com/mod/pipster"><img src="https://img.shields.io/modrinth/dt/pipster?style=flat-square&amp;logo=modrinth&amp;label=Modrinth&amp;color=1BD96A" alt="Modrinth downloads"></a>
@@ -42,29 +42,7 @@ open source; see [License](#license).
 <details>
 <summary><strong>Click to expand the development roadmap</strong></summary>
 
-Future development is planned in the updates below, in this order. Each update builds on the previous one. The roadmap shows the current plans; details may change during development.
-
-## 1.6.0 – Redstone & Cards
-
-This update makes filter cards portable and brings redstone control into pipe networks.
-
-- **Cards Keep Their Settings**
-  - Filter and rule cards store their rules on the card itself: take a card out, put it into another pipe, and its rules come along.
-  - Configure a card straight from your inventory, without placing it in a pipe.
-  - Copy a card's configuration onto an empty card of the same type in the crafting grid.
-  - Reset a card with sneak + right-click (with a confirmation, so nothing is lost by accident).
-
-- **Analog Redstone Control**
-  - A new redstone mode scales a port's transfer rate with the signal strength.
-
-- **Pipe Valve**
-  - Open, close or throttle a pipe section with redstone.
-  - A closed valve blocks the section without splitting the network, so switching it stays cheap even with fast redstone clocks.
-
-- **Redstone Cable**
-  - Carry redstone signals over long distances without losing strength: the output equals the strongest input.
-  - Dyed cables carry separate channels, so parallel signals never mix.
-  - Works in loaded chunks, like every Pipster network.
+Pipster 1.6.0 "Redstone & Cards" is out. Future development is planned in the updates below, in this order. Each update builds on the previous one. The roadmap shows the current plans; details may change during development.
 
 ## 1.7.0 – Network Insight
 
@@ -133,37 +111,6 @@ The Network Analyzer becomes the control centre of your network.
 
 ---
 
-## Long-Term Development – Automated Construction
-
-The following features are planned for a later stage of development. Their implementation depends on the completion of previously introduced pipe components, routing systems and network management features.
-
-- **Pipe Bag**
-  - A dedicated portable storage bag for pipes and cables.
-  - Open a radial selection menu using a configurable keybind while holding the bag.
-  - Select the desired pipe or cable type directly from the radial menu.
-  - Place the selected pipe or cable by right-clicking a block while holding the bag.
-  - Automatically consume the required materials from the bag when placing pipes or cables.
-  - Display available quantities for each pipe and cable type within the radial menu.
-  - Integrate with the Pipe Route Builder, allowing construction materials to be taken directly from the bag while it is in the player's inventory.
-
-- **Pipe Route Builder**
-  - Select two points using a dedicated construction tool.
-  - Automatically calculate a suitable route between the selected points.
-  - Automatically place pipes or display the planned route as a hologram for manual construction.
-  - Define additional waypoints.
-  - Choose between different routing strategies, such as shortest path, fewer turns, underground routing or block avoidance.
-  - Preview required, available and missing construction materials.
-  - Automatically retrieve required pipes and cables from Pipe Bags in the player's inventory.
-  - Automatically configure extraction and insertion ports.
-  - Undo recently constructed routes.
-  - Avoid unwanted connections to existing networks.
-  - Select pipe colours during route planning.
-  - Connect multiple destinations to a common starting point.
-  - Build multiple pipe types along parallel routes or using Multi-Pipe Bundles.
-  - Save construction plans for later completion.
-
----
-
 ## Please Note
 
 This roadmap is subject to change. All listed features are currently planned or conceptual and are not guaranteed to be included in their respective versions.
@@ -208,6 +155,10 @@ directly at the port where the pipe meets a machine, and the mod tells you why s
   redstone control, priority, distribution, the face of the target block and copy/paste profiles.
 * **Filter cards instead of filter blocks:** put a card into the port itself; quantity rules, reserves and minimum
   batches included.
+* **Cards that carry their rules (new in 1.6.0):** move a card to another port and its settings come along; edit it in
+  your hand, copy it in the crafting grid, upgrade it without losing anything.
+* **Redstone (new in 1.6.0):** redstone cables in 16 colour channels, valves inside pipes and ports whose speed follows
+  the signal strength. See [Redstone](#redstone).
 * **Tesseracts:** send resources through named channels, in one dimension or across all of them.
 * **Overcharge:** the Energy Pulse Amplifier stores energy and releases it in short, powerful pulses.
 * **Cargo Loader (new in 1.5.0):** pipes fill and empty chest minecarts, hopper minecarts and chest boats.
@@ -351,6 +302,18 @@ controls since 1.4.1; in 1.3.0 and older it breaks the pipe like any item. Detai
 
 Patterns are ghost items: nothing is used up.
 
+**Cards carry their settings (new in 1.6.0):** the rules are stored on the card, no longer in the port.
+
+* **Move:** take a card out and put it into another port or a tesseract side; its rules work there. The tooltip shows
+  what is on the card.
+* **Edit in the hand:** right-click with a card, no pipe needed. A filter card is for items, fluids or gases; in a pipe
+  of another kind its rules do nothing, and the port screen says so.
+* **Copy and upgrade:** a written and a blank card crafted together give two equal cards. Upgrading a card keeps its
+  rules.
+* **Reset:** sneak + right-click in the air, twice within 3 seconds.
+
+![A Precision Filter Card edited in the hand](images/showcase/card-in-hand.jpg)
+
 **Since 1.4.1:** a port in mode Both can have separate filters for what goes in and what comes out ("Filter: both /
 in / out" button). With JEI, REI or EMI (1.5.0, Minecraft 1.21.1) installed, drag an item or fluid from the recipe
 viewer onto a filter field to set it as the pattern; the server checks that it fits the pipe, and no item is created.
@@ -417,7 +380,30 @@ layers: the **Network Analyzer** looks at a whole network, the **port screen** e
 
 ![The test run beside the port screen](images/showcase/test-run.jpg)
 
-Step by step through every reason: [Troubleshooting](../../wiki/Troubleshooting).
+All details on the analyzer: [Network Analyzer](../../wiki/Network-Analyzer). Step by step through every reason:
+[Troubleshooting](../../wiki/Troubleshooting).
+
+<a id="redstone"></a>
+![Redstone Control](images/headers/redstone.png)
+
+New in 1.6.0:
+
+* **Redstone cable:** carries the strongest signal of all its inputs to every end, at full strength over any distance.
+  Only cables of exactly the same colour connect: 16 colours and "no colour" are separate channels. A change arrives a
+  tick or more later, so circuits that must be exact to the tick stay with dust and repeaters.
+* **Valve insert:** right-click a straight pipe without ports to build it in; the pipe keeps its kind, tier and colour.
+  No signal: open; 1 to 14: throttled in steps of a fifteenth; 15: closed. The Conduit Wrench turns it round (a signal
+  opens it) or takes it out again.
+* **Port mode "RS: 0-15":** the signal strength sets the speed of the port. Ports now react to a changed signal at once,
+  and the redstone setting of tesseract sides works.
+* Jade, WTHIT, The One Probe and CC: Tweaked show the signal, the valve opening and the redstone mode.
+* Pipster loads no chunks: a source in an unloaded area gives no signal until the area is loaded again.
+
+![Pipes with valves next to dyed redstone cables that switch lamps](images/showcase/redstone.jpg)
+
+![A valve in an item pipe](images/showcase/valve.jpg)
+
+All details: [Redstone](../../wiki/Redstone).
 
 <a id="tesseracts"></a>
 ![Tesseracts](images/headers/tesseracts.png)
@@ -427,6 +413,8 @@ Step by step through every reason: [Troubleshooting](../../wiki/Troubleshooting)
   works only within one dimension.
 * One channel per resource type per tesseract, private, invite-only or public, filters per side. Teams share their
   channels with FTB Teams or Open Parties and Claims parties.
+* **Pipes and cables next to a tesseract (since 1.6.0)** always connect to it and follow its side: direction and filter
+  are set only at the tesseract, and the pipe has no port screen there.
 * A transfer uses at most one tesseract jump. The channel binding is not kept in a broken tesseract, so access
   control cannot be bypassed by handing it to someone else.
 * Tesseract channels only work while all involved chunks are loaded. Pipster never loads chunks on its own.
@@ -478,7 +466,7 @@ full the vehicle is, so a powered rail can hold the cart until it is loaded and 
 ![Pipes filling a chest minecart on a rail above the Cargo Loader](images/showcase/cargo-loader.jpg)
 
 On NeoForge it also works with vehicles of other mods that offer their items to automation; on Fabric with vehicles
-that use the vanilla container. See [Cargo Loader](../../wiki/Ports-and-the-Conduit-Wrench#cargo-loader-new-in-150).
+that use the vanilla container. See [Cargo Loader](../../wiki/Cargo-Loader).
 
 <a id="guide"></a>
 ![Learn As You Play](images/headers/guide.png)
@@ -512,28 +500,28 @@ Mod developers find the exact interfaces per version in the [API documentation](
 
 **Tested with the real mods** (dedicated server, client and all game tests; the game tests also send items, fluids
 and energy through real blocks of these mods and back, and check that nothing is lost or created). The table shows
-the partner runs of the 1.5.0 release check. Since 1.5.0 the game tests also call the built-in integrations (CC:
+the partner runs of the 1.6.0 release check. Since 1.5.0 the game tests also call the built-in integrations (CC:
 Tweaked methods, the Jade, WTHIT and The One Probe providers, the Mod Menu button).
 
 | Mod | Where | What is checked |
 |---|---|---|
-| Storage Drawers | all versions, both loaders | drawers and compacting drawers (no duplication) |
-| Sophisticated Storage | NeoForge, all versions; Fabric 1.21.1 (unofficial port) | barrels |
+| Storage Drawers | 1.21.1, 26.3, both loaders | drawers and compacting drawers (no duplication) |
+| Sophisticated Storage | NeoForge 1.21.1, 26.3, 26.4.1; Fabric 1.21.1 (unofficial port) | barrels |
 | Energized Power | all versions, both loaders | battery box, fluid tank |
-| Oritech | 1.21.1 both loaders; NeoForge 26.1.2 (beta) | energy storage, tank |
-| Powah! | NeoForge 1.21.1; 26.1.2, 26.2, 26.3 (alpha builds) | energy cell |
-| Tech Reborn | Fabric 1.21.1, 26.1 – 26.1.2, 26.2, 26.3 | energy storage, tank (its storage units are not covered) |
+| Oritech | 1.21.1, both loaders | energy storage, tank |
+| Powah! | NeoForge 1.21.1, 26.3 (alpha build) | energy cell |
+| Tech Reborn | Fabric 1.21.1, 26.3, 26.4 | energy storage, tank (its storage units are not covered) |
 | Mekanism | NeoForge 1.21.1 | energy cube, fluid tank, chemicals through gas pipes |
 | Create | NeoForge 1.21.1 | fluid tank, Mechanical Arm targets item pipes |
-| Applied Energistics 2 | NeoForge 1.21.1 (with Applied Mekanistics), 26.1.2 – 26.3 | starts and runs together |
-| Immersive Machinery | 1.21.1, 26.1.2, 26.2, both loaders | starts and runs together (it has no blocks to connect) |
-| Carry On, Tom's Simple Storage | 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3, both loaders | start and run together |
-| Item Collectors (1.5.0) | all versions, both loaders, except NeoForge 26.1 (it does not start there) | a collector pushes picked-up items into an Accept port |
+| Applied Energistics 2 | NeoForge 1.21.1 (with Applied Mekanistics), 26.3, 26.4.1 | starts and runs together |
+| Immersive Machinery | 1.21.1, both loaders | starts and runs together (it has no blocks to connect) |
+| Carry On, Tom's Simple Storage | all versions, both loaders; Tom's Simple Storage not on NeoForge 26.4 | start and run together |
+| Item Collectors (1.5.0) | all versions, both loaders | a collector pushes picked-up items into an Accept port |
 | Industrial Foregoing, Draconic Evolution (1.5.0) | NeoForge 1.21.1 | their machines take energy through Pipster cables |
 | Modern Industrialization (1.5.0) | NeoForge 1.21.1 | barrel and tank in both directions; its energy (EU) reaches other cables only with its setting `bidirectionalEnergyCompat=true` (not tested) |
 
-"Where" lists the Minecraft versions on which the run was made; for 26.1 and 26.1.1 fewer partner mods exist, so
-the 26.1 to 26.1.2 files were tested with several of them on 26.1.2 only. That is not a promise that every mod or
+"Where" lists the Minecraft versions on which the run was made. Fewer partner mods exist for 26.4 and 26.4.1, so some
+of them were tested on only one of the two. That is not a promise that every mod or
 every block works; please [report problems](#reporting-bugs).
 
 What else to know:
@@ -557,7 +545,7 @@ integration is included for the Minecraft versions where the other mod has a rel
 
 | Mod | What you get |
 |---|---|
-| [Jade](https://modrinth.com/mod/jade), [WTHIT](https://modrinth.com/mod/wthit) (1.4.1), [The One Probe](https://www.curseforge.com/minecraft/mc-mods/the-one-probe) (1.5.0) | Look at a pipe, tesseract or pulse amplifier: port mode and status, a chosen face, separate filters, colour, comparator signal, bound channels (names only if you have access), charge and status. The One Probe: all versions except 1.21.11 Fabric. |
+| [Jade](https://modrinth.com/mod/jade), [WTHIT](https://modrinth.com/mod/wthit) (1.4.1), [The One Probe](https://www.curseforge.com/minecraft/mc-mods/the-one-probe) (1.5.0) | Look at a pipe, tesseract or pulse amplifier: port mode and status, a chosen face, separate filters, colour, comparator signal, bound channels (names only if you have access), charge and status, redstone cable signal and valve opening. WTHIT has no build for NeoForge 26.4. **Known issue on Fabric 1.21.1:** with The One Probe (up to 12.0.10), menus open as a blurred picture while its overlay is visible, also at vanilla blocks. This is a bug in The One Probe; Escape closes the menu, and Jade and WTHIT are not affected. |
 | [JEI](https://modrinth.com/mod/jei), [REI](https://modrinth.com/mod/rei) (1.4.1), [EMI](https://modrinth.com/mod/emi) (1.5.0, Minecraft 1.21.1) | Drag an item or fluid from the recipe viewer onto a filter field of the port screen to set the pattern. |
 | [Mod Menu](https://modrinth.com/mod/modmenu) (1.5.0, Fabric) | Opens Pipster's settings screen. On NeoForge the mod list has its own config button. |
 | [CC: Tweaked](https://modrinth.com/mod/cc-tweaked) | Computers read pipes, tesseracts and pulse amplifiers, and (1.5.0) the warning state of watched networks. With the redstone mode "Computer" they can switch ports. |
@@ -614,6 +602,10 @@ to the official download instead of copying the file, linking is preferred.
 Pipster does no work per pipe per tick. It keeps one transport graph per dimension and resource type on the server,
 rebuilds it in bounded steps, lets idle ports back off, and never loads chunks or scans the world.
 
+> [!NOTE]
+> **The benchmarks for 1.6.0 are still pending;** the results will be added later. Until then, the numbers below are
+> those of 1.5.0; they do not include the changes of 1.6.0, such as redstone cables and valves.
+
 **Measured with 1.5.0** on a laptop (Intel Core i7-13700H, 32 GB RAM) with a dedicated server: 10,000 idle pipes
 need about 0.01 ms per tick, 500 busy ports on 50,000 pipes about 3 to 5 ms, and a mixed base with items, fluids,
 gas, energy, tesseracts and crafters about 2 ms. A server tick has 50 ms. All scenes, the method and the notes on the
@@ -622,34 +614,38 @@ machine and those scenes; they are no guarantee of 20 TPS on other hardware or i
 [Pipes and Tiers](#pipes-and-tiers) are balance values, not measurements.
 
 **Testing:** before a jar is released, it is tested on its Minecraft version: client and dedicated server started,
-and all automated game tests (item, fluid, energy and gas transport, throughput limits, filters, tesseracts, the
-pulse amplifier, claims and teams, break/place with stored contents, save/load, network packet checks), plus runs
+and all automated game tests (item, fluid, energy and gas transport, throughput limits, filters, redstone,
+tesseracts, the pulse amplifier, claims and teams, break/place with stored contents, save/load, network packet checks), plus runs
 with the integrations and partner mods above wherever those exist. Worlds of the previous version are loaded with the
 new jar in an upgrade test.
 
 <a id="version-status"></a>
 ![Version Status](images/headers/versions.png)
 
-Pipster 1.5.1 has one jar per Minecraft version and loader; one jar per loader covers 26.1, 26.1.1 and 26.1.2
-(tested unchanged on all three).
+Pipster 1.6.0 has one jar per Minecraft version and loader; one jar per loader covers 26.4 and 26.4.1 (tested
+unchanged on both).
 
 | Minecraft | Fabric jar | NeoForge jar |
 |---|---|---|
-| 1.21.1 | `pipster-1.5.1+mc1.21.1-fabric.jar` | `pipster-1.5.1+mc1.21.1-neoforge.jar` |
-| 1.21.11 | `pipster-1.5.1+mc1.21.11-fabric.jar` | `pipster-1.5.1+mc1.21.11-neoforge.jar` |
-| 26.1, 26.1.1, 26.1.2 | `pipster-1.5.1+mc26.1-26.1.2-fabric.jar` | `pipster-1.5.1+mc26.1-26.1.2-neoforge.jar` |
-| 26.2 | `pipster-1.5.1+mc26.2-fabric.jar` | `pipster-1.5.1+mc26.2-neoforge.jar` ¹ |
-| 26.3 | `pipster-1.5.1+mc26.3-fabric.jar` ² | `pipster-1.5.1+mc26.3-neoforge.jar` ¹ |
+| 1.21.1 | `pipster-1.6.0+mc1.21.1-fabric.jar` | `pipster-1.6.0+mc1.21.1-neoforge.jar` |
+| 26.3 ¹ | `pipster-1.6.0+mc26.3-fabric.jar` ² | `pipster-1.6.0+mc26.3-neoforge.jar` ² |
+| 26.4, 26.4.1 (new) | `pipster-1.6.0+mc26.4-26.4.1-fabric.jar` ³ | `pipster-1.6.0+mc26.4-26.4.1-neoforge.jar` ³ |
 
-¹ Needs at least NeoForge 26.2.0.93 or 26.3.0.100 (26.3 raised in 1.4.1, 26.2 since 1.1.0; current partner mods
-need these builds).
-² Needs at least Fabric API 0.165.2+26.3 (raised in 1.4.1; WTHIT needs it).
+¹ Transitional support: 26.3 keeps receiving updates until demand drops.
+² Needs at least Fabric API 0.165.2+26.3 or NeoForge 26.3.0.100.
+³ Needs at least Fabric Loader 0.20.1 and Fabric API 0.169.4+26.4, or NeoForge 26.4.0.34-beta. NeoForge for 26.4 and
+26.4.1 is still in beta.
 
-**Other Minecraft versions** (1.21.2 – 1.21.10): use Pipster 1.2.0. It stays available and keeps
-working. Builds for further versions only come back if enough players ask for them in the
-[issue tracker](../../issues/new?template=version_request.yml).
+**Discontinued: 1.21.11, 26.1, 26.1.1, 26.1.2 and 26.2.** Pipster 1.5.1 is the last version for them and stays
+available. For 1.21.2 – 1.21.10, use Pipster 1.2.0. Builds for further versions only come back if enough players ask for
+them in the [issue tracker](../../issues/new?template=version_request.yml).
 
-Release check of the ten 1.5.1 files: passed on 2026-11-25: each of the ten files on every Minecraft version it covers (dedicated server, client, all game tests) and with the partner mods of that version. 468 runs passed, none failed; 12 runs could not take place because Open Parties and Claims cannot start on a game-test server (it is checked on the dedicated server instead).
+> [!WARNING]
+> **Updating from 1.5.1 or older cannot be undone.** The filter rules move from the pipe connections onto the cards, and
+> older versions cannot read them there. Make a backup of your world first.
+
+Release check of 31 December 2026: each of the six files passed on every version it covers, together with every group of
+partner mods available there (291 runs). Details: [Supported Versions](../../wiki/Supported-Versions).
 The exact loader versions are listed in the wiki under [Supported Versions](../../wiki/Supported-Versions).
 
 <a id="api"></a>
@@ -678,7 +674,7 @@ providers and the CC: Tweaked methods.
 <a id="part-of-the-quantanetwork"></a>
 ![Part of the QuantaNetwork](images/headers/network.png)
 
-![QuantaNetwork: Pipster and QNet](https://raw.githubusercontent.com/CptGummiball/QNet/main/images/network.png)
+![QuantaNetwork: Pipster and QNet](images/network.png)
 
 Pipster is part of the **QuantaNetwork**, a family of tech mods by cptgummiball that work together through public,
 standard interfaces:
